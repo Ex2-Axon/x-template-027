@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --bg:        #0d0221;
+  --surface:   #1a0533;
+  --primary:   #ff71ce;
+  --accent:    #01cdfe;
+  --text:      #fffb96;
+  --muted:     #b967ff;
+
+  --neon-pink:   #ff71ce;
+  --neon-cyan:   #01cdfe;
+  --neon-purple: #b967ff;
+  --neon-yellow: #fffb96;
+
+  --border-glass: rgba(1, 205, 254, 0.15);
+  --border-glow:  rgba(1, 205, 254, 0.4);
+
+  --bg-glass:       rgba(26, 5, 51, 0.6);
+  --bg-glass-hover: rgba(26, 5, 51, 0.85);
+
+  --text-primary:   #fffb96;
+  --text-secondary: #ff71ce;
+  --text-dim:       rgba(185, 103, 255, 0.5);
+
+  --shadow-cyan:   0 0 20px rgba(1, 205, 254, 0.4), 0 0 60px rgba(1, 205, 254, 0.15);
+  --shadow-pink:   0 0 20px rgba(255, 113, 206, 0.4), 0 0 60px rgba(255, 113, 206, 0.15);
+  --shadow-purple: 0 0 20px rgba(185, 103, 255, 0.4), 0 0 60px rgba(185, 103, 255, 0.15);
+
+  --sans:    'Rajdhani', system-ui, sans-serif;
+  --heading: 'Orbitron', system-ui, sans-serif;
+  --mono:    'Share Tech Mono', ui-monospace, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.5px;
+  color-scheme: dark;
+  color: var(--text-primary);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neon-pink), var(--neon-purple));
+  border-radius: 2px;
+}
+
+/* ─── Body ─── */
+body {
+  margin: 0;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+/* Vaporwave diagonal pattern background (from selected component) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(45deg, rgba(255, 113, 206, 0.04) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(1, 205, 254, 0.04) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(185, 103, 255, 0.04) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255, 251, 150, 0.02) 75%);
+  background-size: 2em 2em;
+  pointer-events: none;
+  z-index: 0;
+  animation: patternShift 12s linear infinite;
+}
+
+@keyframes patternShift {
+  0%   { background-position: 0 0, 0 0, 0 0, 0 0; }
+  100% { background-position: 2em 2em, -2em 2em, 2em -2em, -2em -2em; }
+}
+
+/* Radial glow blobs */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 20%, rgba(255, 113, 206, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 75%, rgba(1, 205, 254, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(185, 103, 255, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: blobPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes blobPulse {
+  0%   { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* ─── Root container ─── */
+#root {
+  position: relative;
+  z-index: 1;
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-inline: 1px solid var(--border-glass);
+}
+
+/* ─── Typography ─── */
+h1, h2 {
+  font-family: var(--heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 8vw, 4.5rem);
+  letter-spacing: clamp(4px, 1.5vw, 10px);
+  margin: 20px 0;
+  padding: 0.2em 0.1em;
+  line-height: 1.2;
+  background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-pink) 50%, var(--neon-yellow) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 24px rgba(255, 113, 206, 0.6));
+  animation: titleGlow 4s ease-in-out infinite alternate;
+  overflow: visible;
+}
+
+@keyframes titleGlow {
+  0%   { filter: drop-shadow(0 0 20px rgba(1, 205, 254, 0.7)); }
+  50%  { filter: drop-shadow(0 0 35px rgba(255, 113, 206, 0.8)); }
+  100% { filter: drop-shadow(0 0 25px rgba(185, 103, 255, 0.7)); }
+}
+
+h2 {
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  letter-spacing: 3px;
+  margin: 0 0 8px;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 12px var(--neon-cyan);
+}
+
+p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: var(--sans);
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 3px 8px;
+  background: rgba(1, 205, 254, 0.08);
+  border: 1px solid rgba(1, 205, 254, 0.25);
+  border-radius: 3px;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 8px var(--neon-cyan);
+}
