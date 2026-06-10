@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/x-template/',
+  base: '/x-template-027/',
   plugins: [
     react(),
     tailwindcss(),
